@@ -1,0 +1,111 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh; display: grid; place-items: center; padding: 48px 16px 16px;
+  background: #0b1a3a;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 80% 10%, #fff8 50%, transparent 51%),
+    radial-gradient(2px 2px at 60% 40%, #fff6 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 70%, #fff6 50%, transparent 51%),
+    linear-gradient(#0b1a3a 0 80%, #e8f1ff 80% 100%);
+  color: #fff; overflow-x: hidden;
+  image-rendering: pixelated;
+  font-size: 12px; line-height: 1.8;
+}
+
+/* ---- card: chunky pixel border ---- */
+.card {
+  position: relative; z-index: 2;
+  background: #12285a; padding: 28px 22px; max-width: 440px; width: 100%; text-align: center;
+  box-shadow:
+    0 -6px 0 0 #fff, 0 6px 0 0 #fff, -6px 0 0 0 #fff, 6px 0 0 0 #fff,
+    0 -12px 0 0 #e8282b, 0 12px 0 0 #e8282b, -12px 0 0 0 #e8282b, 12px 0 0 0 #e8282b,
+    12px 18px 0 0 #0006;
+}
+h1 {
+  font-size: 18px; line-height: 1.6; margin: 8px 0 20px; color: #ffd700;
+  text-shadow: 3px 3px 0 #e8282b, 6px 6px 0 #000;
+}
+p { margin: 10px 0; }
+b, .gold { color: #ffd700; font-weight: normal; }
+.hint { color: #9fb3dd; font-size: 10px; }
+.error { color: #ff6b6b; }
+
+/* ---- controls ---- */
+select, button {
+  font: inherit; width: 100%; padding: 14px; margin-top: 12px; border: none; border-radius: 0;
+}
+select {
+  background: #fff; color: #12285a;
+  box-shadow: inset 4px 4px 0 #ccd, inset -4px -4px 0 #889;
+}
+button {
+  background: #1fa34a; color: #fff; cursor: pointer;
+  box-shadow: inset -4px -4px 0 #0c6b2c, inset 4px 4px 0 #5fe08a, 0 6px 0 #000;
+  transition: transform .05s;
+}
+button:hover:not(:disabled) { background: #26b955; }
+button:active:not(:disabled) { transform: translateY(4px); box-shadow: inset -4px -4px 0 #0c6b2c, inset 4px 4px 0 #5fe08a, 0 2px 0 #000; }
+button:disabled { opacity: .5; cursor: default; }
+
+/* ---- sprites ---- */
+.sprites { display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+.bob { animation: bob 1.2s steps(2) infinite; }
+.bob.delay { animation-delay: .6s; }
+.hop { animation: hop .8s steps(3) infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes hop { 50% { transform: translateY(-10px); } }
+.blink { animation: blink 1s steps(1) infinite; color: #ffd700; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---- gift + reveal ---- */
+.giftwrap { position: relative; min-height: 130px; display: grid; place-items: center; margin: 12px 0; }
+.giftwrap.closed { cursor: pointer; }
+.giftwrap.closed .gift { animation: bob 1s steps(2) infinite; }
+.giftwrap.shaking .gift { animation: shake .12s steps(2) infinite; }
+@keyframes shake {
+  0% { transform: translate(-4px, 0) rotate(-6deg); }
+  100% { transform: translate(4px, -2px) rotate(6deg); }
+}
+.reveal { position: relative; animation: pop .4s steps(4); }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.receiver {
+  font-size: 22px; color: #12285a; background: #ffd700; padding: 16px 12px; margin-top: 8px;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 8px #e8282b, 8px 8px 0 8px #0006;
+  animation: glow 1.2s steps(2) infinite;
+}
+@keyframes glow { 50% { background: #fff1a8; } }
+.confetti { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.confetti span {
+  position: absolute; width: 8px; height: 8px;
+  animation: burst 1.2s steps(8) forwards;
+}
+@keyframes burst {
+  0% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(var(--x), calc(var(--y) + 80px)); opacity: 0; }
+}
+
+/* ---- string lights ---- */
+.lights {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: space-around; padding: 8px 0;
+  border-top: 4px solid #1a3d1a;
+}
+.lights span {
+  width: 12px; height: 16px; animation: twinkle 1.2s steps(1) infinite;
+  box-shadow: 0 0 12px currentColor;
+}
+@keyframes twinkle { 50% { opacity: .25; } }
+
+/* ---- snow ---- */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.snow span {
+  position: absolute; top: -10px; background: #fff;
+  animation-name: fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes fall { to { transform: translate(var(--drift), 105vh); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
