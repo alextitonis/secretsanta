@@ -1,23 +1,32 @@
 * { box-sizing: border-box; }
-html, body { margin: 0; }
+html, html { background: #0b1a3a; }
 body {
-  min-height: 100vh; display: grid; place-items: center; padding: 48px 16px 16px;
-  background: #0b1a3a;
-  background-image:
-    radial-gradient(2px 2px at 10% 20%, #fff8 50%, transparent 51%),
-    radial-gradient(2px 2px at 80% 10%, #fff8 50%, transparent 51%),
-    radial-gradient(2px 2px at 60% 40%, #fff6 50%, transparent 51%),
-    radial-gradient(2px 2px at 30% 70%, #fff6 50%, transparent 51%),
-    linear-gradient(#0b1a3a 0 80%, #e8f1ff 80% 100%);
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 64px 24px 96px;
+  background: linear-gradient(#060f26, #0b1a3a 50%, #1d3b7a);
   color: #fff; overflow-x: hidden;
   image-rendering: pixelated;
   font-size: 12px; line-height: 1.8;
 }
 
+/* ---- snowy ground with pixel bumps ---- */
+.ground {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 40px; z-index: 0;
+  background: #e8f1ff;
+  box-shadow: inset 0 6px 0 #ffffff;
+}
+.ground::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px;
+  background:
+    linear-gradient(90deg, #e8f1ff 0 24px, transparent 24px 48px) 0 6px / 72px 6px repeat-x,
+    linear-gradient(90deg, transparent 0 12px, #e8f1ff 12px 60px, transparent 60px) 0 0 / 120px 6px repeat-x;
+}
+
 /* ---- card: chunky pixel border ---- */
 .card {
   position: relative; z-index: 2;
-  background: #12285a; padding: 28px 22px; max-width: 440px; width: 100%; text-align: center;
+  background: #12285a; padding: 28px 22px; width: min(440px, 100%); text-align: center;
   box-shadow:
     0 -6px 0 0 #fff, 0 6px 0 0 #fff, -6px 0 0 0 #fff, 6px 0 0 0 #fff,
     0 -12px 0 0 #e8282b, 0 12px 0 0 #e8282b, -12px 0 0 0 #e8282b, 12px 0 0 0 #e8282b,
@@ -108,4 +117,33 @@ button:disabled { opacity: .5; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
+}
+
+/* ---- confirm popup ---- */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px;
+  background: repeating-linear-gradient(0deg, #0009 0 2px, #000b 2px 4px);
+  animation: fadein .15s steps(3);
+}
+.modal {
+  width: min(340px, 100%); background: #12285a; padding: 22px 18px; text-align: center;
+  box-shadow:
+    0 -6px 0 0 #fff, 0 6px 0 0 #fff, -6px 0 0 0 #fff, 6px 0 0 0 #fff,
+    0 -12px 0 0 #ffd700, 0 12px 0 0 #ffd700, -12px 0 0 0 #ffd700, 12px 0 0 0 #ffd700,
+    12px 18px 0 0 #0008;
+  animation: pop .25s steps(4);
+}
+.modal .gold { animation: blink 1s steps(1) infinite; }
+.modal-name { font-size: 18px; color: #ffd700; margin: 10px 0; text-shadow: 3px 3px 0 #e8282b; }
+.modal-buttons { display: flex; gap: 14px; margin-top: 8px; }
+.modal-buttons button { margin-top: 8px; }
+button.no { background: #e8282b; box-shadow: inset -4px -4px 0 #8f1517, inset 4px 4px 0 #ff7b7d, 0 6px 0 #000; }
+button.no:hover { background: #f03a3d; }
+@keyframes fadein { from { opacity: 0; } }
+
+@media (max-width: 480px) {
+  body { padding: 56px 20px 80px; font-size: 11px; }
+  .card { padding: 22px 16px; }
+  h1 { font-size: 15px; }
+  .receiver { font-size: 17px; }
 }

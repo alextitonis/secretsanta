@@ -36,6 +36,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [phase, setPhase] = useState("closed"); // closed | shaking | open
+  const [confirming, setConfirming] = useState(false);
 
   const load = () => fetch("/api/santa").then((r) => r.json()).then(setState)
     .catch(() => setError("Κάτι πήγε στραβά. Δοκίμασε ξανά."));
@@ -49,7 +50,7 @@ export default function Home() {
 
   async function draw() {
     if (!selected) return;
-    if (!confirm(`Είσαι σίγουρος/η ότι είσαι ο/η ${selected};`)) return;
+    setConfirming(false);
     setBusy(true);
     setError("");
     const r = await fetch("/api/santa", {
@@ -67,6 +68,7 @@ export default function Home() {
   return (
     <>
       <Snow />
+      <div className="ground" aria-hidden="true" />
       <Lights />
       <main className="card">
         <div className="sprites">
@@ -107,7 +109,7 @@ export default function Home() {
                 <option value="">-- ΟΝΟΜΑ --</option>
                 {state.available.map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
-              <button onClick={draw} disabled={!selected || busy}>
+              <button onClick={() => setConfirming(true)} disabled={!selected || busy}>
                 {busy ? "..." : "▶ ΤΡΑΒΑ!"}
               </button>
             </>
@@ -116,6 +118,21 @@ export default function Home() {
 
         {error && <p className="error">{error}</p>}
       </main>
+
+      {confirming && (
+        <div className="modal-bg" onClick={() => setConfirming(false)}>
+          <div className="modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+            <p className="gold">! ΠΡΟΣΟΧΗ !</p>
+            <p>Είσαι σίγουρα</p>
+            <div className="modal-name">{selected};</div>
+            <p className="hint">Δεν γίνεται αλλαγή μετά!</p>
+            <div className="modal-buttons">
+              <button className="no" onClick={() => setConfirming(false)}>ΟΧΙ</button>
+              <button onClick={draw} autoFocus>ΝΑΙ!</button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
